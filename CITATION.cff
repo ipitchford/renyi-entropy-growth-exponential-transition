@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Exponential laws and a sharp directional transition in Rényi entropy growth"
+abstract: "Unrefereed research candidate. For every dimension, every number of summands n >= 2 and every Rényi order 1 <= p <= infinity, every non-affine convex perturbation of the log-density of the exponential law that keeps its support strictly decreases the entropy gain h_p(f^{*n}) - h_p(f) to first order. For 0 < p < 1 a kink (x_j - t)_+ in the log-density lowers the gain below a unique threshold t_{p,n} and raises it above; the threshold has an exact equation and asymptotics as p approaches one, and the optimal kink under a unit curvature budget is identified. Far tail truncation lowers the gain for every p >= 1 and raises it for every p < 1, with explicit leading terms. Within these deformations the transition is exactly at p = 1. Local results only; the global conjecture is not proved."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24730188"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24730188"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24730187"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/renyi-entropy-growth-exponential-transition"
+url: "https://evidencepress.org/releases/renyi-entropy-growth-exponential-transition/"
+license: CC0-1.0
+keywords:
+  - Rényi entropy
+  - log-concavity
+  - convolution
+  - convex order
+  - exponential distribution
+  - reverse entropy power inequality
+preferred-citation:
+  type: article
+  title: "Exponential laws and a sharp directional transition in Rényi entropy growth"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24730188"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

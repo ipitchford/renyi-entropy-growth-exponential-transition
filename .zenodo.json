@@ -1,0 +1,77 @@
+{
+ "title": "Exponential laws and a sharp directional transition in Rényi entropy growth",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> When independent copies of a random quantity are added, the total is more spread out than one copy, and its entropy is larger. For log-concave laws (single-peaked shapes such as the exponential and uniform laws) this entropy gain is bounded. A folklore conjecture recorded by Fu and Li says that, for Shannon entropy and two summands, the exponential law gives the largest gain; Fu and Li also suspected the same for R&eacute;nyi entropies of order p above some critical order p<sub>0</sub> &lt; 1. Kang showed that below order one the exponential always loses to a long truncated exponential (two summands, one dimension), so no such p<sub>0</sub> exists. This paper studies the local version of the question.</p><p><strong>Results.</strong> (1) For every dimension, every number of summands n &ge; 2 and every order 1 &le; p &le; &infin;, every non-affine convex perturbation of the log-density of the exponential that keeps its support strictly decreases the gain to first order. (2) For 0 &lt; p &lt; 1 a kink (x<sub>j</sub> &minus; t)<sub>+</sub> in the log-density lowers the gain if t lies below a unique threshold t<sub>p,n</sub> and raises it above. The threshold has an exact equation, grows like e<sup>&psi;(n)</sup> n<sup>1/((n&minus;1)(1&minus;p))</sup> as p approaches one (about 1.95 &times; 10<sup>30</sup> at p = 0.99, n = 2), with an additive refinement; the optimal kink under a unit curvature budget is identified, and an explicit improving density with a certified (tiny) gap is given. (3) Truncating the exponential far out in its tail lowers the gain for every p &ge; 1 and raises it for every p &lt; 1, with explicit leading terms, in every dimension and for every n (Kang's case n = 2, d = 1 is recovered). Within these deformations the transition sits exactly at p = 1.</p><p><strong>Limits.</strong> These are local results (small reshapings and far tail truncations), not a proof of the global conjecture; the neighbourhood on which the exponential wins may depend on the direction; the explicit improving example below order one has a gain of about 10<sup>&minus;20</sup>; numerical checks are high-precision floating point (mpmath), not interval certificates.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF), the figure with its data and script, six numerical check scripts with their outputs, the bibliography, a machine-readable index, a research-gate record, a prior-art record, a review summary, a replay receipt, a CI workflow and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs. Internal AI-assisted review only: a Claude review panel in five roles, one revision round with an extension, a re-review and a proof audit of all new and rewritten proofs; clean replays of the numerical checks. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "Rényi entropy",
+  "log-concavity",
+  "convolution",
+  "convex order",
+  "exponential distribution",
+  "first variation",
+  "reverse entropy power inequality"
+ ],
+ "notes": "Code (code/*.py, figures/make_phase_figure.py, ci/*.py and the CI workflow) is MIT; prose, manuscript, figures, data, outputs and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/renyi-entropy-growth-exponential-transition/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/renyi-entropy-growth-exponential-transition/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1007/978-1-4939-7005-6_14",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/tit.2020.3024025",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1239/jap/1238592127",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3150/09-bej216",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2510.09206",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2610.15716",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2205.08293",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "https://mathdb.com/abs/2611.00031v1",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ]
+}

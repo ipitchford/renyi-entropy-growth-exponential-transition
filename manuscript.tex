@@ -1,0 +1,1010 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage{graphicx,booktabs,enumitem,xcolor}
+\usepackage[authoryear,round]{natbib}
+\definecolor{accent}{HTML}{466C70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Exponential laws and entropy growth}
+\fancyhead[R]{\small Evidence Press research manuscript}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Gam}{\operatorname{Gamma}}
+\newcommand{\Bet}{\operatorname{Beta}}
+\newcommand{\cx}{\preceq_{\mathrm{cx}}}
+\newcommand{\dd}{\,\mathrm d}
+\title{Exponential laws and a sharp directional transition\newline in R\'enyi entropy growth}
+\author{Anonymous}
+\date{25 November 2026\\[2pt]\small DOI \href{https://doi.org/10.5281/zenodo.24730188}{10.5281/zenodo.24730188}}
+\begin{document}
+\maketitle
+\begin{abstract}
+When independent copies of a random variable are added, the entropy of the sum
+exceeds the entropy of one copy. A folklore conjecture recorded by Fu and Li
+states that, for two summands and Shannon entropy, this gain is largest among
+log-concave laws for the exponential distribution; they also record the
+suspicion that for R\'enyi entropies of order $p$ the same holds above some
+critical order $p_0<1$. This paper asks a
+local version of the question: can a small log-concave reshaping of the
+exponential density increase the gain? For every dimension $d\ge1$, every
+number of summands $n\ge2$ and every R\'enyi order $1\le p\le\infty$, every
+non-affine convex perturbation of the log-density that keeps the support fixed
+strictly decreases the gain to first order. For $0<p<1$ the answer reverses: a
+kink $(x_j-t)_+$ in the log-density lowers the gain if $t$ lies below a unique
+threshold $t_{p,n}$ and raises it above. We give the exact equation for the
+threshold, its growth $t_{p,n}\sim e^{\psi(n)}n^{1/((n-1)(1-p))}$ as
+$p\uparrow1$ with an additive refinement, and the optimal kink under a unit
+curvature budget. A second theorem treats the support-changing direction:
+truncating the exponential far out in its tail lowers the gain for every
+$p\ge1$ and raises it for every $p<1$, with explicit leading terms. The
+subunit failure of exponential maximality was proved first by Kang for two
+summands in one dimension. The results show that, in these directions, the
+transition sits exactly at $p=1$. They do not prove the global conjecture.
+\end{abstract}
+\noindent\textbf{Keywords.} R\'enyi entropy; log-concavity; convolution; convex order;
+exponential distribution; first variation; reverse entropy power inequality.
+
+\section{Introduction}
+This section explains the problem, what is already known, what this paper
+adds, and how the rest of the paper is organised.
+
+\paragraph{The problem.}
+For a probability density $f$ on $\R^d$ and an order $0<p\le\infty$, the
+R\'enyi entropy $h_p(f)$ measures how spread out $f$ is; $p=1$ is Shannon
+entropy and $p=\infty$ is min-entropy (definitions are in
+Section~\ref{sec:statements}). If $X_1,\ldots,X_n$ are independent with density
+$f$, their sum has density $f^{*n}$, the $n$-fold convolution, and the entropy
+gain is
+\begin{equation}\label{eq:increment}
+ \Delta_{p,n}(f)=h_p(f^{*n})-h_p(f).
+\end{equation}
+The gain is unchanged when all summands undergo the same invertible affine map.
+For log-concave densities (those whose logarithm is concave) the gain is
+bounded, and it is natural to ask which log-concave law makes it largest.
+\citet[Conjecture~1.1]{FuLi} record the folklore conjecture that, for Shannon
+entropy and $n=2$, the maximiser is the exponential distribution, with density
+$e^{-x}$ on $[0,\infty)$ in one dimension and the product of such densities in
+$d$ dimensions. They note two motivations: an earlier bound of Cover and Zhang
+gives $d\log2$ for this gain without using independence, and an improvement of
+that bound would bear on Hadwiger's covering problem. For R\'enyi orders they
+also suspect a transition: exponentials maximise for $p\ge p_0$ and uniform laws
+on cubes for $p\le p_0$, for some absolute $p_0\in(0,1)$. For background on
+forward and reverse entropy power inequalities for log-concave laws see
+\citet{MMX}.
+
+\paragraph{What is known.}
+\citet[Proposition~3.1]{FuLi} prove the conjecture for $p=2$ and $n=2$ in every
+dimension, and \citet[Theorem~3.4]{FuLi} prove the min-entropy version for
+$n=2$ in dimension one; their Remark~1.3 leaves min-entropy with three or more
+summands, or in several dimensions, open. For the closely related
+\emph{difference} $h_p(X-X')-h_p(X)$, \citet[Theorem~VI.1]{MelbourneTkocz}
+treated $p\ge2$ (Theorem~6.1 in the arXiv version), and \citet{HanEtAl} proved the sharp bound for every $p\ge1$
+with exponential extremisers; their Section~VIII-B lists the positive-sum
+question \eqref{eq:increment} as open. Because the exponential is not
+symmetric, $X+X'$ and $X-X'$ have different laws, and the difference result does
+not imply the sum result. Below order one, \citet{Kang} proved that for every
+$0<p<1$ a sufficiently long truncation $c_ae^{-x}\one_{[0,a]}$ of the exponential
+has a strictly larger gain than the exponential itself, for $n=2$ in dimension
+one. In particular no $p_0<1$ of the suspected kind exists. We claim no
+priority for that failure.
+
+\paragraph{What is new.}
+We study the gain along log-concave deformations of the exponential and
+determine their effect exactly.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Order at least one (Theorem~\ref{thm:main}).} Every log-concave
+density whose support is the whole orthant $[0,\infty)^d$ and whose potential is
+finite there is $e^{-\sum_jx_j-V(x)}$ for a convex $V$. Along every such direction $V$ (of polynomial growth) the gain strictly
+decreases to first order, for every $d$, every $n\ge2$ and every $p\ge1$,
+unless $V$ is affine, in which case the law stays exponential.
+\item \emph{Order below one (Theorems~\ref{thm:main}--\ref{thm:optimal}).} A
+single kink $V_t(x)=(x_j-t)_+$ lowers the gain when $t<t_{p,n}$ and raises it
+when $t>t_{p,n}$. We give the exact threshold equation, its asymptotics as
+$p\uparrow1$, the best kink under a unit curvature budget, an explicit finite
+improving density, and smooth, strongly log-concave improving densities.
+\item \emph{Tail truncation (Theorem~\ref{thm:truncation}).} Truncating one
+coordinate of the exponential at a large $R$ changes the gain by
+$-\frac{mp}{p-1}e^{-R}$ for $1<p<\infty$, by $-mRe^{-R}$ for $p=1$, by exactly
+$m\log(1-e^{-R})$ for $p=\infty$, and by $+\frac{1}{1-p}e^{-pR}$ for $p<1$, to
+leading order, where $m=n-1$. For $p<1$ this recovers Kang's theorem
+($n=2$, $d=1$), extends it to all $n$ and $d$, and gives the leading term; for $p\ge1$ it shows that the support-changing
+deformation which defeats the exponential below order one cannot do so above.
+\end{enumerate}
+\citet{HanEtAl} found that $p=1$ is likewise the critical order for the
+difference bound. Taken together with Kang's result, these theorems place the switch between
+``the exponential cannot be locally improved'' and ``the exponential can be
+improved'' exactly at $p=1$, for every $n$ and $d$. They are local statements.
+The global conjecture at $p\ge1$ remains open.
+
+\paragraph{Why the switch is at order one.}
+The proofs reduce every first variation to a comparison of two explicit
+one-dimensional densities with equal mass and mean: a mixture $q_p$ of
+exponentials and a beta--gamma law $r_p$ (Section~\ref{sec:variation}). The
+first variation of a kink at $t$ equals the tail comparison
+$K_p(t)=\int_t^\infty(x-t)(q_p-r_p)$ multiplied by $np/(1-p)$. For $p>1$ the law
+$r_p$ is log-concave, hence smaller in convex order than the exponential of the
+same mean, so $K_p(t)>0$ at every $t$; the factor $1/(1-p)$ is negative, and
+every kink loses. At $p=1$ the two laws coincide. For $p<1$ the factor turns
+positive. Near the origin $q_p<r_p$, so nearby kinks still lose; but far out
+$q_p(x)\approx(p/n)e^{-px}$ while $r_p(x)$ is a constant times
+$x^{-m(1-p)}e^{-px}$, so $q_p$ dominates the far tail and a kink placed far
+enough out wins. The crossover occurs where $C_{p,n}t^{-m(1-p)}\approx1$, that
+is near $T_{p,n}=C_{p,n}^{1/(m(1-p))}$, which explains why the threshold
+explodes as $p\uparrow1$.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:statements} fixes notation and states the theorems.
+Section~\ref{sec:variation} computes the first variation and identifies the
+beta--gamma law. Section~\ref{sec:above} proves the result for $1<p<\infty$
+through a convex-order comparison, and Section~\ref{sec:shannon} treats Shannon
+entropy and min-entropy. Section~\ref{sec:subunit} proves the single sign change
+below order one, Section~\ref{sec:asymptotics} the asymptotics of the threshold,
+and Section~\ref{sec:optimal} the optimal kink. Section~\ref{sec:explicit}
+constructs explicit and smooth improving densities, and
+Section~\ref{sec:truncation} treats tail truncation. Section~\ref{sec:checks}
+describes numerical checks and open problems.
+
+\section{Notation and statements}\label{sec:statements}
+This section fixes notation and states the four theorems.
+
+\paragraph{Entropies.}
+All logarithms are natural. For a density $f$ on $\R^d$,
+\[
+ h_p(f)=\frac{1}{1-p}\log\int_{\R^d}f(x)^p\dd x\quad(0<p<\infty,\ p\ne1),
+\]
+\[
+ h_1(f)=-\int f\log f,\qquad h_\infty(f)=-\log\|f\|_\infty .
+\]
+
+\paragraph{Baseline and deformations.}
+Write $\R_+^d=[0,\infty)^d$ and let
+$e_d(x)=\exp(-\sum_{j=1}^dx_j)\one_{\R_+^d}(x)$ be the product exponential
+density. An \emph{admissible potential} is a finite continuous convex function
+$V:\R_+^d\to\R$ with $|V(x)|\le C(1+\|x\|^q)$ for some finite $C,q$. For small
+$\eta\ge0$ put
+\begin{equation}\label{eq:perturb}
+ f_{\eta,V}(x)=Z_\eta^{-1}\exp\!\Big(-\sum_jx_j-\eta V(x)\Big)\one_{\R_+^d}(x),
+ \qquad Z_\eta=\int_{\R_+^d}e_d(x)e^{-\eta V(x)}\dd x .
+\end{equation}
+Every $f_{\eta,V}$ is log-concave with support $\R_+^d$; conversely every
+log-concave density with support $\R_+^d$ and finite potential has this form with
+$\eta=1$, because subtracting the linear function $\sum_jx_j$ from a convex
+function leaves it convex. The \emph{first variation} is the right derivative
+\[
+ L_{p,n,d}(V)=\frac{\dd}{\dd\eta}\Delta_{p,n}(f_{\eta,V})\Big|_{\eta=0+}.
+\]
+For $t>0$ the \emph{hinge} (or kink) in coordinate $j$ is $V_t(x)=(x_j-t)_+$.
+
+\paragraph{Constants.}
+Throughout, $n\ge2$ is the number of summands and
+\begin{equation}\label{eq:parameters}
+\begin{gathered}
+ m=n-1,\qquad a=pm+1,\qquad b=m(1-p),\\
+ C_{p,n}=\frac{n!\,p^{-b}}{\Gamma(a)},\qquad T_{p,n}=C_{p,n}^{1/b}\quad(0<p<1).
+\end{gathered}
+\end{equation}
+Gamma laws are parametrised by shape and \emph{rate}: the law
+$\Gam(k,\text{rate }\lambda)$
+has density $\lambda^ku^{k-1}e^{-\lambda u}/\Gamma(k)$ on $(0,\infty)$. The digamma
+function is $\psi=\Gamma'/\Gamma$.
+
+\begin{theorem}[Directional classification]\label{thm:main}
+Let $d\ge1$ and $n\ge2$. The first variation $L_{p,n,d}(V)$ exists for every
+admissible potential $V$ and every $0<p\le\infty$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For $1\le p\le\infty$, $L_{p,n,d}(V)\le0$, with equality if and only if
+$V$ is affine on $\R_+^d$.
+\item For $0<p<1$ there is a unique $t_{p,n}>0$, independent of $d$ and $j$, such
+that for every coordinate $j$
+\begin{equation}\label{eq:signs}
+ \operatorname{sgn}L_{p,n,d}\big((x_j-t)_+\big)=\operatorname{sgn}(t-t_{p,n})
+ \qquad(t>0).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope]\label{rem:scope}
+Part (a) says that along each fixed non-affine direction the gain decreases for
+all sufficiently small $\eta>0$. How small $\eta$ must be may depend on $V$. We
+do not claim a neighbourhood of the exponential, in total variation or any other
+topology, on which it is the maximiser, and we do not prove the global inequality
+at $p\ge1$. At $p=2$ and $n=2$ the global inequality is already known
+\citep[Proposition~3.1]{FuLi}; part (a) adds strictness and the explicit kernel
+\eqref{eq:sanity}. At $p=\infty$, formula \eqref{eq:infty} is the local form of
+the min-entropy question for $n\ge3$ or $d\ge2$ left open in
+\citet[Remark~1.3]{FuLi}.
+\end{remark}
+
+\begin{theorem}[Threshold and its asymptotics]\label{thm:threshold}
+For $0<p<1$ let $U_p\sim\Gam(n+1,\text{rate }p)$. The threshold $t_{p,n}$ is the
+unique positive zero of
+\begin{equation}\label{eq:scaled}
+ F_{p,n}(t)=1+mp\,e^{-(1-p)t}-C_{p,n}\E(t+U_p)^{-b}.
+\end{equation}
+As $p\uparrow1$ with $n$ fixed,
+\begin{align}
+ t_{p,n}&\sim e^{\psi(n)}n^{1/(m(1-p))},\label{eq:asym}\\
+ t_{p,n}&=T_{p,n}-\frac{n+1}{p}+\frac{(b+1)(n+1)}{2p^2T_{p,n}}+O(T_{p,n}^{-2}),
+ \label{eq:refinement}
+\end{align}
+where the implied constant may depend on $n$.
+\end{theorem}
+
+The leading law \eqref{eq:asym} is accurate only very close to one: at $p=0.9$
+and $n=2$ it gives about $1563$, against the computed threshold $1676.88$, a
+relative error of about $7\%$. The refinement \eqref{eq:refinement}, used with the
+exact $T_{p,n}$, is far more accurate: at the same parameters it differs from the
+computed threshold by about $1.1\times10^{-6}$.
+
+\begin{theorem}[Explicit and smooth improving densities]\label{thm:explicit}
+Fix $n\ge2$ and $0<p<1$, and set
+\[
+ t_*=(2C_{p,n})^{1/b},\quad \ell=\frac{e^{-pt_*}}{2(1-p)},\quad
+ M=\frac{(1+1/(4p))2^aa(a+1)+4+4mp}{1-p},\quad \eta_*=\frac{\ell}{M}.
+\]
+Then $0<\eta_*\le1/8$, and the density
+\begin{equation}\label{eq:explicitdensity}
+ f_*(x)=\frac{e^{-x-\eta_*(x-t_*)_+}\one_{[0,\infty)}(x)}
+ {1-\dfrac{\eta_*}{1+\eta_*}e^{-t_*}}
+\end{equation}
+satisfies $\Delta_{p,n}(f_*)-\Delta_{p,n}(e_1)\ge\ell^2/(2M)>0$. For every $d\ge1$
+improving densities exist arbitrarily close to $e_d$ in total variation and in
+any finite collection of polynomial moments, and they can be taken smooth,
+strictly positive and strongly log-concave on all of $\R^d$.
+\end{theorem}
+
+The certified gap in Theorem~\ref{thm:explicit} is tiny: at $p=1/2$, $n=2$ it is
+about $2.3\times10^{-20}$, with $t_*\approx40.7$. Its purpose is to give a fully
+explicit witness. Much better directions exist: at the same parameters the optimal
+hinge of Theorem~\ref{thm:optimal} sits at $u\approx5.54$ with first variation
+about $7.9\times10^{-3}$. Total-variation
+closeness for $n=2$ is already a consequence of Kang's truncations, and the
+smoothing step in the proof applies to his examples as well. What is new here is
+a fixed-support witness for every $n$ with a certified gap.
+
+\begin{theorem}[Tail truncation]\label{thm:truncation}
+Let $d\ge1$, $n\ge2$, $R>0$, $\varepsilon=e^{-R}$ and
+\[
+ f_R(x)=\frac{e_d(x)\one\{x_1\le R\}}{1-\varepsilon},\qquad
+ \delta_p(R)=\Delta_{p,n}(f_R)-\Delta_{p,n}(e_d).
+\]
+As $R\to\infty$, with implied constants depending only on $p$ and $n$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $p=\infty$: $\delta_\infty(R)=m\log(1-e^{-R})<0$ exactly, for every $R\ge m$;
+\item $1<p<\infty$: $\delta_p(R)=\dfrac{mp}{p-1}\log(1-e^{-R})
+ +O\big(R^{m(p-1)}e^{-pR}\big)=-\dfrac{mp}{p-1}e^{-R}\big(1+o(1)\big)$;
+\item $p=1$: $\delta_1(R)=-mRe^{-R}\big(1+O(\log R/R)\big)$;
+\item $0<p<1$: $\delta_p(R)=\dfrac{e^{-pR}}{1-p}\big(1+O(R^{-m(1-p)})\big)$.
+\end{enumerate}
+In particular, for all sufficiently large $R$, truncation lowers the gain when
+$p\ge1$ and raises it when $p<1$.
+\end{theorem}
+
+Part (iv) for $n=2$ and $d=1$ is Kang's theorem; the statement for all $n$ and
+$d$ and the leading term are new here, although Kang's elementary argument
+might also extend. The convergence in (iv) is slow: for $p=0.8$ and $n=2$ the
+truncation still lowers the gain at $R=16$ and first raises it among the tested
+values at $R=32$ (Section~\ref{sec:checks}).
+
+\begin{corollary}[Position of the transition]\label{cor:transition}
+For every $n\ge2$, $d\ge1$ and $0<p<1$ the exponential $e_d$ does not maximise
+$\Delta_{p,n}$ among log-concave densities on $\R^d$, while for every $p\ge1$ no
+fixed-support convex deformation and no far tail truncation increases its gain to
+leading order. Consequently there is no critical order $p_0<1$ above which
+exponentials maximise $\Delta_{p,n}$, and within the deformations considered here
+the change of behaviour occurs exactly at $p=1$.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{thm:main}, \ref{thm:explicit} and \ref{thm:truncation}.
+For $n=2$, $d=1$ the first sentence is due to \citet{Kang}.
+\end{proof}
+
+\section{First variation and the beta--gamma law}\label{sec:variation}
+This section reduces $L_{p,n,d}(V)$ to expectations of $V$ under three explicit
+laws, justifies the differentiation, and introduces the two scalar densities that
+drive all later proofs.
+
+Let
+\begin{equation}\label{eq:betagamma}
+ B\sim\Bet(1,m),\qquad S_p\sim\Gam(pm+1,\text{rate }p),\qquad W_p=BS_p,
+\end{equation}
+with $B$ and $S_p$ independent. Let $\mathbf W_p$ have independent coordinates
+distributed as $W_p$, and let $\mathbf E$ have density $e_d$.
+
+\begin{lemma}[Variation identity]\label{lem:variation}
+For finite $p\ne1$,
+\begin{equation}\label{eq:variation}
+ (1-p)L_{p,n,d}(V)=p\big\{m\E V(\mathbf E)+\E V(\mathbf E/p)-n\E V(\mathbf W_p)\big\}.
+\end{equation}
+In one dimension $W_p$ has density
+\begin{equation}\label{eq:r}
+ r_p(x)=\frac{mp^{a}}{\Gamma(a)}\int_x^\infty(s-x)^{m-1}s^{m(p-1)}e^{-ps}\dd s,
+\end{equation}
+with $r_p(0)=1$ and $\E W_p=\mu_p:=(m+1/p)/n$.
+\end{lemma}
+\begin{proof}
+At $\eta=0$ the density of the sum is
+$g_0(s)=\prod_{j=1}^d s_j^me^{-s_j}/m!$ on $\R_+^d$. Given the coordinate sums
+$s_j$, the coordinates of the first summand are $s_jB_j$ with independent
+$B_j\sim\Bet(1,m)$, because $n$ independent exponentials given their sum are
+uniform on a simplex. The density proportional to $g_0^p$ makes the $s_j$
+independent $\Gam(pm+1,\text{rate }p)$ variables, and the density proportional to
+$e_d^p$ is that of $\mathbf E/p$. Differentiating $\log\int f_{\eta,V}^p$ gives
+$p\{\E V(\mathbf E)-\E V(\mathbf E/p)\}$, and differentiating
+$\log\int(f_{\eta,V}^{*n})^p$ gives $p\{n\E V(\mathbf E)-n\E V(\mathbf W_p)\}$;
+dividing the difference by $1-p$ gives \eqref{eq:variation}. Conditioning $W_p$
+on $S_p$ gives \eqref{eq:r}. Since $\E B=1/n$, $\E W_p=\E S_p/n=\mu_p$, and
+integration of \eqref{eq:r} at $x=0$ gives $r_p(0)=1$.
+\end{proof}
+
+\begin{lemma}[Differentiation and the Shannon limit]\label{lem:diff}
+Fix an admissible $V$ and a compact interval $[p_-,p_+]\subset(0,\infty)$. There
+is $\eta_0>0$ such that the functions
+$\Phi_1(p,\eta)=\log\int f_{\eta,V}^p$ and
+$\Phi_n(p,\eta)=\log\int(f_{\eta,V}^{*n})^p$ are $C^2$ on
+$[p_-,p_+]\times[0,\eta_0]$.
+Consequently \eqref{eq:variation} holds for $p\ne1$, the Shannon first variation
+$L_{1,n,d}(V)$ exists and equals $\lim_{p\to1}L_{p,n,d}(V)$.
+\end{lemma}
+\begin{proof}
+A finite convex function has an affine minorant, so $V(x)\ge\alpha-\beta\|x\|_1$
+for some $\alpha\in\R$, $\beta\ge0$; hence for $\eta\le\eta_0<1/(2\beta+2)$ the
+integrand of $Z_\eta$ and $f_{\eta,V}$ itself are bounded by a constant times
+$e^{-\|x\|_1/2}$. The summands entering $f_{\eta,V}^{*n}(s)$ lie in the box
+$\prod_j[0,s_j]$, on which $|V|\le C(1+\|s\|^q)$, while the affine minorant gives
+$\sum_iV(x_i)\ge n\alpha-\beta\|s\|_1$. Hence, with constants of the form $e^{O(\eta)}$,
+\[
+ e^{-\eta nC(1+\|s\|^q)}g_0(s)\lesssim f^{*n}_{\eta,V}(s)\lesssim
+ e^{\eta\beta\|s\|_1}g_0(s),
+\]
+so the convolution has an exponential upper envelope and a logarithm bounded below
+by $\log g_0$ minus a polynomial; moreover the $\eta$-derivatives of $\log f^{*n}_{\eta,V}(s)$ are conditional moments of
+$\sum_iV(X_i)$, bounded by polynomials in $\|s\|$. Derivatives in $p$ bring
+factors $\log f$ and $\log f^{*n}$, which by the two-sided bound are at most a
+polynomial in $\|s\|$ plus $m\sum_j|\log s_j|$. All mixed derivatives up to order
+two are therefore dominated by integrable envelopes of the form
+$\mathrm{poly}(\|s\|)(1+\sum_j|\log s_j|)^2\prod_js_j^{mp_-}e^{-c\|s\|_1}$ with
+$c=p_--p_+\eta_0\beta>0$ (choosing $\eta_0$ small), uniformly on the stated
+rectangle, and dominated differentiation gives $C^2$. The same applies to the
+input density, with envelope a polynomial times $e^{-c\|x\|_1}$.
+For the Shannon limit, $\Phi_k(1,\eta)=0$ for all $\eta$, so
+$h_p(f^{*k}_{\eta,V})=\Phi_k(p,\eta)/(1-p)
+ =-\int_0^1\partial_p\Phi_k(1+s(p-1),\eta)\dd s$ for $p\ne1$, and the same
+formula with $p=1$ gives $h_1(f^{*k}_{\eta,V})=-\partial_p\Phi_k(1,\eta)$. Since
+$\partial_\eta\partial_p\Phi_k$ is continuous on the rectangle, the
+$\eta$-derivative at $\eta=0$ of the right-hand side is continuous in $p$, which
+gives $L_{1,n,d}(V)=\lim_{p\to1}L_{p,n,d}(V)$.
+\end{proof}
+
+Introduce the scalar mixture density
+\begin{equation}\label{eq:q}
+ q_p(x)=\frac{me^{-x}+pe^{-px}}{n},\qquad d_p=q_p-r_p .
+\end{equation}
+Both $q_p$ and $r_p$ have mass one and mean $\mu_p$, so in one dimension
+\eqref{eq:variation} reads $(1-p)L_{p,n,1}(V)=np\int V d_p$. For the hinge
+$V_t(x)=(x-t)_+$ put
+\begin{equation}\label{eq:D}
+ D_{p,n}(t)=(1-p)L_{p,n,1}(V_t)=mpe^{-t}+e^{-pt}-p\E\frac{(S_p-t)_+^n}{S_p^m},
+\end{equation}
+using $\E(Bs-t)_+=(s-t)_+^n/(ns^m)$. Then
+\begin{equation}\label{eq:K}
+ D_{p,n}(t)=npK_p(t),\qquad K_p(t)=\int_t^\infty(x-t)d_p(x)\dd x,
+\end{equation}
+with $K_p(0)=K_p'(0)=0$, $K_p''=d_p$, and $K_p,K_p'\to0$ at infinity.
+
+\section{Orders above one: an exponential convex-order comparison}\label{sec:above}
+This section proves Theorem~\ref{thm:main}(a) for $1<p<\infty$: the beta--gamma
+law is smaller in convex order than an exponential of the same mean, and the
+comparison is strict and survives in every dimension.
+
+We write $X\cx Y$ when $\E\phi(X)\le\E\phi(Y)$ for every convex $\phi$ with
+finite expectations; this forces equal means.
+
+\begin{lemma}[Two crossings]\label{lem:crossing}
+Let $q,r$ be densities on $[0,\infty)$ with finite and equal means. Suppose
+$q-r$ has signs $+,-,+$ on three consecutive intervals, the outer ones of
+positive length. Then $K(t)=\int_t^\infty(x-t)(q-r)(x)\dd x>0$ for every
+$t>0$, and $\int\phi\,r<\int\phi\,q$ for every non-affine continuous convex
+$\phi$ on $[0,\infty)$ with finite expectations.
+\end{lemma}
+\begin{proof}
+Equal masses and means give $K(0)=K'(0)=0$, finite first moments give
+$K,K'\to0$ at infinity, and $K''=q-r$. Before the first crossing $K''>0$, so
+$K>0$. After the second crossing $K$ is the integral of a positive tail, so
+$K>0$. In between $K$ is concave, hence above the chord joining two positive
+values. For the second claim fix the anchor $c=1$ and write
+$\phi(x)=\phi(c)+\phi'_+(c)(x-c)+\int_{(0,c]}(t-x)_+\nu(\dd t)
++\int_{(c,\infty)}(x-t)_+\nu(\dd t)$, where $\nu=\phi''\ge0$ is the
+distributional second derivative on $(0,\infty)$; this holds also when
+$\phi'_+(0)=-\infty$. Left and right hinges differ by an affine function, so both
+have expectation difference $K(t)$. By Tonelli's theorem (after truncating
+$\phi$ if needed),
+$\int\phi\,(q-r)=\int K(t)\nu(\dd t)>0$ whenever $\nu\ne0$, that is, whenever
+$\phi$ is not affine.
+\end{proof}
+
+\begin{lemma}[Scalar comparison]\label{lem:expcompare}
+For $p>1$, $W_p\cx\mu_pE$ with $E\sim\Exp(1)$, strictly for every non-affine
+continuous convex test with finite expectations.
+\end{lemma}
+\begin{proof}
+Put $\alpha=m(p-1)>0$. Substituting $s=x+u$ in \eqref{eq:r},
+\[
+ r_p(x)=\frac{mp^a}{\Gamma(a)}\int_0^\infty u^{m-1}(x+u)^\alpha e^{-p(x+u)}\dd u .
+\]
+The integrand is jointly log-concave in $(x,u)$, so $r_p$ is log-concave by
+Pr\'ekopa's theorem \citep[Theorem~6]{Prekopa}. Let
+$q^*(x)=\lambda e^{-\lambda x}$ with $\lambda=1/\mu_p=np/(mp+1)$; note $\lambda<p$
+because $p>1$. The ratio $r_p/q^*$ is log-concave, equals $\mu_p<1$ at zero and
+tends to zero at infinity since $r_p(x)=O(x^\alpha e^{-px})$. Equal masses force it
+above one somewhere, and its superlevel set above one is an interval, so
+$q^*-r_p$ has the signs $+,-,+$. The means agree by Lemma~\ref{lem:variation},
+and Lemma~\ref{lem:crossing} applies.
+\end{proof}
+
+The non-strict comparison is a case of the classical principle that a law
+log-concave with respect to a reference measure lies below the equal-mean
+log-affine law in convex order \citep[Theorem~2.3]{MarsigliettiMelbourne}; see
+also \citet{Yu2009,Yu2010}. Strictness is what the classification needs.
+
+\begin{lemma}[Strict tensorisation]\label{lem:tensor}
+Let $X\ge0$ be a scalar random variable with $\E\phi(X)<\E\phi(\mu E)$ for every
+non-affine continuous convex $\phi$ with finite expectations, where $\mu>0$. Let
+$X_1,\ldots,X_d$ be independent copies. Then $\E V(X_1,\ldots,X_d)<\E V(\mu\mathbf E)$
+for every non-affine continuous jointly convex $V$ on $\R_+^d$ with finite
+expectations.
+\end{lemma}
+\begin{proof}
+Replace the coordinates by independent copies of $\mu E$ one at a time.
+Conditioning on the other coordinates, each step replaces the argument of a convex
+coordinate slice and does not decrease the expectation. A non-affine jointly convex
+$V$ has a coordinate slice that is non-affine: otherwise $V$ is affine in each
+variable separately, hence a multiaffine polynomial on every box in the interior of
+$\R_+^d$; its Hessian is positive semidefinite with zero diagonal, hence zero, so
+$V$ is affine in the interior and, by continuity, on $\R_+^d$. Non-affinity of the
+slice in coordinate $j$ at some point is witnessed by a strict convexity inequality
+at three values of $x_j$, which persists for the other coordinates in a relatively
+open subset of $\R_+^{d-1}$. Perform the replacement in coordinate $j$ last: the
+other coordinates then have full-support exponential laws, which charge that open
+set, and the scalar strict comparison makes the last step strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a) for $1<p<\infty$]
+By Lemmas~\ref{lem:expcompare} and~\ref{lem:tensor},
+$\E V(\mathbf W_p)<\E V(\mu_p\mathbf E)$ for non-affine $V$. Since
+$\mu_p\mathbf E=\frac mn\mathbf E+\frac1n\mathbf E/p$, convexity gives
+$V(\mu_p\mathbf E)\le\frac mnV(\mathbf E)+\frac1nV(\mathbf E/p)$ pointwise. Hence
+the brace in \eqref{eq:variation} is positive, while $1-p<0$, so
+$L_{p,n,d}(V)<0$. Affine $V$ give equality because the three laws in
+\eqref{eq:variation} have matching means; equivalently, an affine perturbation
+only changes the exponential rates.
+\end{proof}
+
+\section{Shannon entropy and min-entropy}\label{sec:shannon}
+This section completes Theorem~\ref{thm:main}(a) at the two endpoint orders
+$p=1$ and $p=\infty$.
+
+\subsection{Shannon entropy}
+At $p=1$, $q_1=r_1=e^{-x}$. Let $k_n(x)=\partial_p(q_p-r_p)(x)|_{p=1}$. By
+Lemma~\ref{lem:diff}, $L_{1,n,d}(V)=-\partial_p\{(1-p)L_{p,n,d}(V)\}|_{p=1}$,
+and differentiating \eqref{eq:variation} coordinatewise gives
+\begin{equation}\label{eq:shannonvector}
+ L_{1,n,d}(V)=-n\sum_{j=1}^d\int_{\R_+^{d-1}}\int_0^\infty V(x)k_n(x_j)\dd x_j
+ \prod_{i\ne j}e^{-x_i}\dd x_{-j}.
+\end{equation}
+The signed density $k_n$ has zero mass and zero first moment.
+
+\begin{lemma}[Shannon hinge formula]\label{lem:shannon}
+For $Z\sim\Gam(n+1,\text{rate }1)$ and $t>0$,
+\begin{equation}\label{eq:shannonhinge}
+ L_{1,n,1}(V_t)=-nme^{-t}\Big\{\frac tn-\E\log(1+t/Z)\Big\}<0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For all $p>0$, substituting $s=t+u$ in \eqref{eq:D} gives
+\begin{equation}\label{eq:Dall}
+ e^{pt}D_{p,n}(t)=1+mpe^{(p-1)t}-\frac{n!\,p^{m(p-1)}}{\Gamma(pm+1)}\E(t+U_p)^{m(p-1)},
+ \qquad U_p\sim\Gam(n+1,\text{rate }p).
+\end{equation}
+At $p=1$ the expectation equals one. Its $p$-derivative is $m\E\log(t+Z)$, since
+the derivative of the law of $U_p$ integrates the constant one to zero.
+Differentiating the remaining terms and using $\psi(n+1)=\psi(n)+1/n$ gives
+\eqref{eq:shannonhinge}. As $\E Z^{-1}=1/n$ and $\log(1+u)<u$ for $u>0$, the
+brace is positive.
+\end{proof}
+
+Since $k_n$ has zero mass and first moment, left and right hinges have the same
+variation, and the hinge representation in the proof of
+Lemma~\ref{lem:crossing} gives $\int\phi\,k_n>0$ for every non-affine scalar convex
+$\phi$. In \eqref{eq:shannonvector} every inner integral is therefore nonnegative,
+and it is positive on a set of positive measure when the slice in coordinate $j$ is
+non-affine, which happens for some $j$ whenever $V$ is non-affine (proof of
+Lemma~\ref{lem:tensor}). This proves Theorem~\ref{thm:main}(a) at $p=1$.
+
+\subsection{Min-entropy}
+The baseline $e_d$ has its unique maximum at the origin and $g_0$ its unique
+maximum at $\mathbf m=(m,\ldots,m)$. We show
+\begin{equation}\label{eq:infty}
+ L_{\infty,n,d}(V)=-m\E V(\mathbf E)+n\E V(m\mathbf B)-V(0),
+\end{equation}
+where $\mathbf B$ has independent $\Bet(1,m)$ coordinates and $s\circ\mathbf B$
+denotes the coordinatewise product.
+
+For the input, $\log\|f_{\eta,V}\|_\infty=-\log Z_\eta+\sup_x\{-\sum_jx_j-\eta V(x)\}$.
+Taking $x=0$ gives the lower bound $-\eta V(0)$ for the supremum. For the upper
+bound let $\omega$ be the modulus of continuity of $V$ at $0$ and $V\ge\alpha-\beta\|x\|_1$.
+For $\|x\|_1\le r$ the bracket is at most $-\eta V(0)+\eta\omega(r)$; for
+$\|x\|_1>r$ it is at most $-r(1-\eta\beta)-\eta\alpha$, which is below $-\eta V(0)$
+once $\eta$ is small. Choosing $r=\sqrt\eta$ gives
+$\sup=-\eta V(0)+o(\eta)$. With $\partial_\eta(-\log Z_\eta)|_0=\E V(\mathbf E)$ this
+gives $\partial_\eta\log\|f_{\eta,V}\|_\infty|_0=\E V(\mathbf E)-V(0)$.
+
+For the output, $\log f^{*n}_{\eta,V}(s)=\log g_0(s)-n\log Z_\eta
++\log\E_0[e^{-\eta\sum_iV(X_i)}\mid S=s]$, and the last term equals
+$-\eta n\E V(s\circ\mathbf B)+O(\eta^2)$ uniformly for $s$ in compact subsets of the
+open orthant. Evaluating at $s=\mathbf m$ gives the lower bound
+$\log\|f^{*n}_{\eta,V}\|_\infty\ge\log g_0(\mathbf m)+\eta\{n\E V(\mathbf E)-n\E V(m\mathbf B)\}+O(\eta^2)$.
+For the upper bound, the two-sided bound of Lemma~\ref{lem:diff}, whose constants
+are $e^{O(\eta)}$, and the
+strict unique maximum of $g_0$ confine the maximisers to a neighbourhood of
+$\mathbf m$ shrinking with $\eta$, where the uniform expansion and continuity of
+$s\mapsto\E V(s\circ\mathbf B)$ give the matching bound up to $o(\eta)$. Subtracting
+the two derivatives of $h_\infty=-\log\|\cdot\|_\infty$ gives \eqref{eq:infty}.
+Continuity of $V$ is all that is used; finite boundary slopes are not needed.
+
+Put $\mu_\infty=m/n$. For every $t>0$,
+\[
+ \E(mB-t)_+=\mu_\infty(1-t/m)_+^n<\mu_\infty e^{-t/\mu_\infty}=\E(\mu_\infty E-t)_+ ,
+\]
+and the means agree, so the strict scalar comparison holds (by the second half of the
+proof of Lemma~\ref{lem:crossing}, which uses only $K>0$ and equal means) and Lemma~\ref{lem:tensor} applies:
+$\E V(m\mathbf B)<\E V(\mu_\infty\mathbf E)$ for non-affine $V$. Convexity along the
+segment from $0$ to $\mathbf E$ gives
+$V(\mu_\infty\mathbf E)\le\mu_\infty V(\mathbf E)+(1-\mu_\infty)V(0)$, and
+$n(1-\mu_\infty)=1$. Hence \eqref{eq:infty} is negative for every non-affine $V$,
+completing the proof of Theorem~\ref{thm:main}(a). For a scalar hinge,
+\begin{equation}\label{eq:inftyhinge}
+ L_{\infty,n,1}(V_t)=-me^{-t}+\frac{(m-t)_+^n}{m^m}<0 .
+\end{equation}
+
+\section{Orders below one: exactly one hinge threshold}\label{sec:subunit}
+This section proves Theorem~\ref{thm:main}(b) and the threshold equation
+\eqref{eq:scaled}, by counting the sign changes of $d_p$.
+
+Fix $0<p<1$ and put $\varepsilon=1-p$, so $b=m\varepsilon>0$. Differentiating
+\eqref{eq:r} $m$ times,
+\begin{equation}\label{eq:mderivative}
+ (-1)^md_p^{(m)}(x)=e^{-px}\Big\{\frac{me^{-\varepsilon x}+p^{m+1}}{n}
+ -\frac{m!\,p^a}{\Gamma(a)}x^{-m\varepsilon}\Big\}.
+\end{equation}
+Its sign is that of $1/n-(m!p^a/\Gamma(a))R(x)$ with
+$R(x)=x^{-m\varepsilon}/(me^{-\varepsilon x}+p^{m+1})$. The logarithmic derivative of
+$R$ vanishes exactly when
+\begin{equation}\label{eq:critical}
+ (x-m)e^{-\varepsilon x}=p^{m+1}.
+\end{equation}
+There are no roots with $x\le m$, and the left side has a single maximum on
+$(m,\infty)$, so $R$ has at most two critical points, a horizontal line meets its
+graph at most three times, and \eqref{eq:mderivative} has at most three sign
+changes on $(0,\infty)$.
+
+\begin{lemma}[Tail integration]\label{lem:tails}
+If $g$ is integrable on $[x_0,\infty)$ for every $x_0>0$ and has at most $k$ sign
+changes on $(0,\infty)$, then $G(x)=\int_x^\infty g$ has at most $k$ sign changes on
+$(0,\infty)$.
+\end{lemma}
+\begin{proof}
+This is the variation-diminishing property of tail integration. On each interval
+where $g$ keeps one sign, $G$ is monotone. On the last interval $G$ has the sign of
+$g$. Moving left, each further interval of constant sign can create at most one
+further sign change of $G$; isolated zeros of $g$ without a sign change do not
+matter.
+\end{proof}
+
+Each derivative $d_p^{(j)}$, $0\le j<m$, is the tail integral of $-d_p^{(j+1)}$,
+because all of them tend to zero at infinity with exponential tails. When $b\ge1$
+some of them are singular at $0$, which is why the lemma is stated on $(0,\infty)$.
+Iterating Lemma~\ref{lem:tails} $m$ times, $d_p$ has at most three sign changes.
+It is continuous at $0$ with $d_p(0)=(p-1)/n<0$, and it is eventually positive
+because $r_p(x)e^{px}=O(x^{-b})\to0$ while $q_p(x)e^{px}\to p/n$. A single sign
+change at some $c$ would give $\int_0^\infty(x-c)d_p(x)\dd x>0$, contradicting zero
+mass and zero first moment. Hence $d_p$ has exactly the signs $-,+,-,+$. Being real
+analytic and not identically zero on $(0,\infty)$, it has only isolated zeros.
+
+Now use \eqref{eq:K}. Near zero $K_p(t)=(p-1)t^2/(2n)+o(t^2)<0$, and far out
+$K_p>0$ because $d_p$ is eventually positive. On the four sign intervals of
+$K_p''=d_p$ the derivative $K_p'$ decreases, increases, decreases and finally
+increases to $0$ from below, so it starts and ends negative and has at most two
+zeros. Since $K_p$ goes from negative to positive values, $K_p'$ is positive
+somewhere, so it has exactly two zeros and signs $-,+,-$. Therefore $K_p$ has a
+negative minimum, then a positive maximum, then decreases to $0$ from above, and
+has exactly one positive zero $t_{p,n}$. Since $1-p>0$,
+$\operatorname{sgn}L_{p,n,1}(V_t)=\operatorname{sgn}K_p(t)$, which proves
+\eqref{eq:signs} in dimension one, and \eqref{eq:Dall} with $b=m(1-p)$ shows that
+$F_{p,n}(t)=e^{pt}D_{p,n}(t)$ is the function \eqref{eq:scaled}. A coordinate hinge
+in dimension $d$ leaves the other coordinates as independent exponentials, whose
+contributions to \eqref{eq:variation} cancel, so the same threshold applies in every
+dimension.
+
+\section{The threshold near Shannon entropy}\label{sec:asymptotics}
+This section proves the asymptotics \eqref{eq:asym} and \eqref{eq:refinement}.
+
+Let $b=m(1-p)$, $U_p$ be as in Theorem~\ref{thm:threshold}, and $T=T_{p,n}$. Then
+\begin{equation}\label{eq:rootT}
+ F_{p,n}(t)=1+mpe^{-(1-p)t}-\E\Big(\frac{T}{t+U_p}\Big)^b .
+\end{equation}
+For $p\in[1/2,1)$, convexity of $u\mapsto(1+u)^{-b}$ gives
+\begin{equation}\label{eq:Abound}
+ 1-\frac{b(n+1)}{pt}\le\E(1+U_p/t)^{-b}\le1 .
+\end{equation}
+Since $C_{p,n}\to n>1$ as $p\uparrow1$, $T$ grows exponentially in $1/(1-p)$. At
+$t=T$, \eqref{eq:rootT} is positive. For fixed $0<\delta<1$, at $t=(1-\delta)T$ the
+factor $(T/t)^b$ exceeds one by an amount of order $1-p$, while the error in
+\eqref{eq:Abound} is $O((1-p)/T)$ and the exponential term is $o(1-p)$; so
+\eqref{eq:rootT} is negative there. The unique root therefore satisfies
+$(1-\delta)T<t_{p,n}<T$ for $p$ close to one, and $t_{p,n}/T\to1$. Expanding the
+gamma factor,
+$\log C_{p,n}=\log n+m(1-p)\psi(n)+O((1-p)^2)$, which proves \eqref{eq:asym}.
+
+For the refinement set $t=T-c$, $\mu=(n+1)/p$ and $\sigma^2=(n+1)/p^2$. For bounded
+$c$, a uniform Taylor expansion gives
+\begin{equation}\label{eq:Taylor}
+ \E\Big(1+\frac{U_p-c}{T}\Big)^{-b}=1-\frac{b(\mu-c)}{T}
+ +\frac{b(b+1)\{\sigma^2+(\mu-c)^2\}}{2T^2}+O(bT^{-3}).
+\end{equation}
+The remainder is uniform because $(U_p-c)/T\ge-1/2$ for large $T$, the third
+derivative of $(1+y)^{-b}$ is bounded by a constant times $b$ on $[-1/2,\infty)$, and
+the third absolute moments of $U_p-c$ stay bounded for $p$ near one. Substituting
+$c=\mu\pm1$ brackets the root and shows $c$ is bounded. The term
+$mpe^{-(1-p)(T-c)}$ is $o(bT^{-N})$ for every fixed $N$. Solving \eqref{eq:Taylor}
+at the root gives first $\mu-c=O(T^{-1})$ and then
+$c=\mu-(b+1)\sigma^2/(2T)+O(T^{-2})$, which is \eqref{eq:refinement}.
+
+\section{The optimal direction under a curvature budget}\label{sec:optimal}
+This section identifies, below order one, the convex direction with the largest
+positive first variation when the total curvature is fixed.
+
+Fix $0<p<1$ and let $\mathcal V_1$ be the set of finite continuous convex
+$V:[0,\infty)\to\R$ whose distributional second derivative $\nu=V''$ on
+$(0,\infty)$ has total mass one. Such $V$ have finite right slope at zero, grow at
+most linearly, and are admissible. Affine additions do not change $L_{p,n,1}(V)$.
+
+\begin{theorem}[Optimal convex direction]\label{thm:optimal}
+For every $n\ge2$ and $0<p<1$ there is a unique $u_{p,n}>t_{p,n}$ such that
+\begin{equation}\label{eq:optimalgain}
+ G_{p,n}:=\sup_{V\in\mathcal V_1}L_{p,n,1}(V)=L_{p,n,1}\big((x-u_{p,n})_+\big)>0,
+\end{equation}
+and the maximiser is unique up to affine additions. As $p\uparrow1$ with $n$ fixed,
+with $T=T_{p,n}$,
+\begin{align}
+ u_{p,n}&=T-\frac np+\frac{(b+1)n}{2p^2T}+O(T^{-2}),\label{eq:optimalposition}\\
+ G_{p,n}&\sim\frac{m}{pT}e^{-pu_{p,n}}\sim\frac{me^n}{pT}e^{-pT}
+ \sim\frac{m}{epT}e^{-pt_{p,n}},\label{eq:gainasym}
+\end{align}
+and $\lim_{p\uparrow1}(1-p)\log\log(1/G_{p,n})=\log n/(n-1)$. The exact $T$ must be
+used in $e^{-pT}$ in \eqref{eq:gainasym}.
+\end{theorem}
+\begin{proof}
+By Section~\ref{sec:subunit}, $t\mapsto L_{p,n,1}(V_t)=npK_p(t)/(1-p)$ has one
+negative minimum and one positive maximum, the latter at a unique point
+$u_{p,n}>t_{p,n}$. For $V\in\mathcal V_1$ the hinge representation and zero affine
+variation give $L_{p,n,1}(V)=\int_0^\infty L_{p,n,1}(V_t)\nu(\dd t)$. As $\nu$ is a
+probability measure, this average is largest exactly when $\nu$ is the point mass at
+$u_{p,n}$, proving \eqref{eq:optimalgain} and uniqueness.
+
+Differentiating \eqref{eq:D} and substituting $s=t+v$,
+\begin{equation}\label{eq:optimalroot}
+ -\frac{e^{pt}}{p}D'_{p,n}(t)=1+me^{-(1-p)t}-C_{p,n}\E(t+\widetilde U_p)^{-b},
+ \qquad\widetilde U_p\sim\Gam(n,\text{rate }p),
+\end{equation}
+so $u_{p,n}$ is the larger positive zero of this expression. The expansion of
+Section~\ref{sec:asymptotics}, now with mean $n/p$ and variance $n/p^2$, gives a zero
+at $T-n/p+(b+1)n/(2p^2T)+O(T^{-2})$, where the expression increases through zero, so
+$D'_{p,n}$ changes from positive to negative there: it is the maximum. This proves
+\eqref{eq:optimalposition}. Substituting $u_{p,n}$ into \eqref{eq:rootT}, where
+$U_p$ has mean $(n+1)/p$, gives $F_{p,n}(u_{p,n})=\frac{b}{pT}\{1+O(T^{-1})\}$. Since
+$L_{p,n,1}(V_t)=e^{-pt}F_{p,n}(t)/(1-p)$ and $b=m(1-p)$, the first equivalence in
+\eqref{eq:gainasym} follows. The expansions \eqref{eq:refinement} and
+\eqref{eq:optimalposition} give $p(T-u_{p,n})\to n$ and $p(u_{p,n}-t_{p,n})\to1$,
+hence the other two. Finally $\log(1/G_{p,n})\sim pT$ and
+$(1-p)\log T\to\log n/(n-1)$ by \eqref{eq:parameters}.
+\end{proof}
+
+The curvature budget fixes the total curvature of the potential, not a metric
+distance between densities, and the optimum is a first variation, not a finite
+entropy maximum.
+
+\section{Explicit and smooth improving densities}\label{sec:explicit}
+This section proves Theorem~\ref{thm:explicit} by bounding the second derivative of
+the gain along a hinge and then smoothing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+At $t=t_*$, \eqref{eq:scaled} and $\E(t+U_p)^{-b}\le t^{-b}$ give
+$F_{p,n}(t_*)\ge1-C_{p,n}t_*^{-b}=1/2$, hence $L_{p,n,1}(V_{t_*})\ge\ell$.
+
+Let $h(x)=(x-t_*)_+$, $q_\eta=e^{-x-\eta h(x)}\one_{x\ge0}$, $Q_\eta=q_\eta^{*n}$ and
+$Z_\eta=\int q_\eta$. Then
+\begin{equation}\label{eq:raw}
+ \Delta_{p,n}(q_\eta/Z_\eta)=\frac{\log\int Q_\eta^p-\log\int q_\eta^p-mp\log Z_\eta}{1-p},
+\end{equation}
+and each term is $C^2$ in $\eta\in[0,1]$ by dominated differentiation. Given the sum
+$S=s$, put $H=\sum_{i=1}^nh(X_i)$; then $0\le H\le s$ and $\Var(H\mid s)\le s^2/4$.
+The second derivative of $\log\int Q_\eta^p$ is
+$p\E_\eta\Var(H\mid S)+p^2\Var_\eta(\E[H\mid S])\le(p/4+p^2)\E_\eta S^2$, where
+$\E_\eta$ is the law with density proportional to $Q_\eta^p$. Since
+$e^{-\eta s}g_0(s)\le Q_\eta(s)\le g_0(s)$, $\E_\eta S^2\le2^aa(a+1)/p^2$ for
+$\eta\le1$. The second derivatives of $\log\int q_\eta^p$ and $mp\log Z_\eta$ are
+bounded in absolute value by $4$ and $4mp$, using $\int q_\eta^p\ge1/(p(1+\eta))$,
+$h^2\le x^2$, $\int_0^\infty x^2e^{-px}\dd x=2/p^3$ and $Z_\eta\ge1/2$. So the
+second derivative of \eqref{eq:raw} is at most $M$ in absolute value. As
+$\ell\le1/(2(1-p))$ and $M\ge4/(1-p)$, $\eta_*\le1/8$. Taylor's theorem gives
+$\Delta_{p,n}(f_*)-\Delta_{p,n}(e_1)\ge\eta_*\ell-M\eta_*^2/2=\ell^2/(2M)$. The
+normalising constant in \eqref{eq:explicitdensity} is
+$\int q_{\eta_*}=1-e^{-t_*}+e^{-t_*}/(1+\eta_*)$.
+
+For any hinge with positive first variation, every sufficiently small $\eta>0$ gives
+a strict improvement, and the density converges to $e_1$ with an exponential
+envelope, which gives closeness in total variation and in polynomial moments.
+Tensoring with $e_{d-1}$ preserves the improvement in every dimension, because
+entropies of products add.
+
+For smoothing, convolve a fixed improving density $f$ with a centred Gaussian
+$\varphi_\sigma$ of covariance $\sigma^2I$. Pr\'ekopa's theorem preserves
+log-concavity, and $f*\varphi_\sigma$ is smooth and strictly positive. If
+$f(x)\le Ce^{-c\|x\|_1}$ then
+$(f*\varphi_\sigma)(x)\le Ce^{-c\|x\|_1}\E e^{c\|\sigma Z\|_1}\le C'e^{-c\|x\|_1}$
+for $0<\sigma\le1$, with $Z$ standard Gaussian. The $n$-fold convolution is
+$f^{*n}*\varphi_{\sigma\sqrt n}$, and $f^{*n}$ has a polynomial-times-exponential
+envelope absorbed by a smaller $c$. These envelopes make the $p$-th powers
+integrable uniformly, so both power integrals converge as $\sigma\downarrow0$ and the
+gain stays above the baseline for small $\sigma$. Finally multiply by
+$e^{-\kappa\|x\|^2}$ and renormalise: the negative log-density then has Hessian at
+least $2\kappa I$ (strong log-concavity), the normalising constant stays bounded
+away from zero, and dominated convergence keeps the improvement for small $\kappa$.
+Small $\sigma$ and $\kappa$ also preserve any prescribed total-variation and
+finite-moment accuracy.
+\end{proof}
+
+\section{Tail truncation}\label{sec:truncation}
+This section proves Theorem~\ref{thm:truncation}. Truncation changes the support,
+so it lies outside the family \eqref{eq:perturb}; it is the limit of a hinge whose
+strength tends to infinity.
+
+\paragraph{Reduction to one dimension.}
+The density $f_R$ is the product of the one-dimensional truncated exponential in
+$x_1$ and $e_{d-1}$. Convolution powers of products are products of convolution
+powers, and every $h_p$ is additive over independent coordinates, so the
+contributions of the untruncated coordinates cancel in $\delta_p(R)$. We may take
+$d=1$.
+
+\paragraph{The sum density.}
+Let $X_1,\ldots,X_n$ be independent $\Exp(1)$, $S_0=\sum_iX_i$ with density
+$g_0(s)=s^me^{-s}/m!$, and $A=\{\max_iX_i\le R\}$, so that $P(A)=(1-\varepsilon)^n$.
+The truncated summands have the law of $(X_i)$ given $A$, so their sum $S_R$ has
+density
+\begin{equation}\label{eq:gR}
+ g_R(s)=\frac{g_0(s)\rho(s)}{(1-\varepsilon)^n},\qquad
+ \rho(s)=P(A\mid S_0=s).
+\end{equation}
+Given $S_0=s$, the summands are $s$ times a uniform point of the simplex, so each
+$X_i/s$ has the $\Bet(1,m)$ law. Thus $\rho(s)=1$ for $s\le R$, $0\le\rho\le1$, and
+by the union bound
+\begin{equation}\label{eq:rho}
+ 1-\rho(s)\le n(1-R/s)_+^m .
+\end{equation}
+
+\paragraph{Finite orders.}
+Let $0<p<\infty$, $p\ne1$, and $I_p=\int_0^\infty g_0^p=\Gamma(a)/((m!)^pp^a)$. Then
+$\int f_R^p=(1-e^{-pR})/(p(1-\varepsilon)^p)$ and
+$\int g_R^p=(1-\varepsilon)^{-np}(I_p-\theta_R)$ with
+$\theta_R=\int_R^\infty g_0^p(1-\rho^p)\ge0$. Comparing with $\int e_1^p=1/p$ and
+$\int g_0^p=I_p$,
+\begin{equation}\label{eq:truncexact}
+ \delta_p(R)=\frac{1}{1-p}\Big\{-mp\log(1-\varepsilon)+\log\Big(1-\frac{\theta_R}{I_p}\Big)
+ -\log(1-e^{-pR})\Big\}.
+\end{equation}
+Since $1-\rho^p\le\max(1,p)(1-\rho)$ for $\rho\in[0,1]$, \eqref{eq:rho} and the
+substitution $s=R+u$ give
+\begin{equation}\label{eq:thetabound}
+ 0\le\theta_R\le\frac{\max(1,p)\,n}{(m!)^p}e^{-pR}J_R,\qquad
+ J_R=\int_0^\infty(R+u)^{m(p-1)}u^me^{-pu}\dd u .
+\end{equation}
+If $p>1$ and $R\ge1$, then $(R+u)\le R(1+u)$ gives $J_R\le R^{m(p-1)}\int_0^\infty
+(1+u)^{m(p-1)}u^me^{-pu}\dd u=O(R^{m(p-1)})$. If $p<1$, then
+$(R+u)^{m(p-1)}\le R^{-m(1-p)}$ gives $J_R\le m!\,p^{-n}R^{-m(1-p)}$.
+
+For $1<p<\infty$, \eqref{eq:truncexact}, $\log(1-x)=O(x)$ for $x\le1/2$ and
+$e^{-pR}\le R^{m(p-1)}e^{-pR}$ give
+$\delta_p(R)=\frac{mp}{p-1}\log(1-e^{-R})+O(R^{m(p-1)}e^{-pR})$. The first term is
+$-\frac{mp}{p-1}e^{-R}(1+O(e^{-R}))$ and the error is $o(e^{-R})$, which proves
+(ii).
+
+For $0<p<1$, $-\log(1-e^{-pR})=e^{-pR}(1+O(e^{-pR}))$, the middle term of
+\eqref{eq:truncexact} is $O(R^{-m(1-p)}e^{-pR})$, and the first is
+$O(e^{-R})=o(R^{-m(1-p)}e^{-pR})$. Dividing by $1-p>0$ proves (iv).
+
+\paragraph{Min-entropy.}
+For $s\le R$, $g_R(s)=g_0(s)/(1-\varepsilon)^n$, and $g_R\le g_0/(1-\varepsilon)^n$
+everywhere. If $R\ge m$, the maximum of $g_0$ at $s=m$ lies in $[0,R]$, so
+$\|g_R\|_\infty=g_0(m)/(1-\varepsilon)^n$. Also $\|f_R\|_\infty=1/(1-\varepsilon)$.
+Hence $\delta_\infty(R)=n\log(1-\varepsilon)-\log(1-\varepsilon)=m\log(1-e^{-R})$,
+which is (i).
+
+\paragraph{Shannon entropy.}
+Write $D(\cdot\|\cdot)$ for relative entropy. For a density $g$ absolutely
+continuous with respect to a reference density $g_0$,
+$h_1(g)=-\int g\log g_0-D(g\|g_0)$. With $-\log g_0(s)=s-m\log s+\log m!$ and
+$-\log e_1(x)=x$ this gives $h_1(g_R)=\E S_R-m\E\log S_R+\log m!-D(g_R\|g_0)$ and
+$h_1(f_R)=\E X_R+\log(1-\varepsilon)$, where $X_R$ has density $f_R$ and
+$D(f_R\|e_1)=-\log(1-\varepsilon)$. Since $\E S_R=n\E X_R$, $h_1(e_1)=1$ and
+$h_1(g_0)=n-m\E\log S_0+\log m!$,
+\begin{equation}\label{eq:shannontrunc}
+ \delta_1(R)=m(\E X_R-1)+m\Lambda_R-D(g_R\|g_0)-\log(1-\varepsilon),
+ \qquad \Lambda_R=\E\log S_0-\E\log S_R .
+\end{equation}
+Here $\E X_R-1=-R\varepsilon/(1-\varepsilon)$ and
+$0<-\log(1-\varepsilon)\le\varepsilon/(1-\varepsilon)$. By the data-processing
+inequality, $0\le D(g_R\|g_0)\le D(f_R^{\otimes n}\|e_1^{\otimes n})=-n\log(1-\varepsilon)$.
+Finally $X_R$ is stochastically smaller than $X_1$, so $S_R$ is stochastically
+smaller than $S_0$ and $\Lambda_R\ge0$. For an upper bound, $S_R$ has the law of $S_0$
+given $A$, so
+$\Lambda_R=P(A^c)\{\E[\log S_0\mid A^c]-\E[\log S_0\mid A]\}$. Here
+$\varepsilon\le P(A^c)\le n\varepsilon$, Jensen's inequality and
+$\E[S_0\one_{A^c}]\le\sum_i\E[S_0\one\{X_i>R\}]=n\varepsilon(R+n)$ give
+$\E[\log S_0\mid A^c]\le\log(n(R+n))$, and
+$\E[\log S_0\mid A]\ge-\E|\log S_0|/P(A)\ge-2\E|\log S_0|$ once $n\varepsilon\le1/2$.
+Hence $0\le\Lambda_R\le n\varepsilon\{\log(n(R+n))+2\E|\log S_0|\}=O(\varepsilon\log R)$.
+Collecting terms in \eqref{eq:shannontrunc},
+$\delta_1(R)=-mR\varepsilon+O(\varepsilon\log R)$, which is (iii). \qed
+
+\begin{remark}
+The leading terms in (ii) and (iii) agree with the hinge variation far out in the
+tail: by \eqref{eq:D}, $(1-p)L_{p,n,1}(V_t)=mpe^{-t}+O(t^{m(p-1)}e^{-pt})$ for
+$p>1$, and \eqref{eq:shannonhinge} gives $L_{1,n,1}(V_t)\sim-mte^{-t}$. For
+$p<1$ the sign of the truncation effect is positive only for large $R$; for moderate
+$R$ the correction term in (iv) can dominate.
+\end{remark}
+
+\section{Numerical checks and open problems}\label{sec:checks}
+This section records how the formulas were checked numerically and what remains
+open. The proofs above do not rely on any numerical computation.
+
+The accompanying scripts evaluate the threshold equation \eqref{eq:scaled}, compare it
+with direct integration of the beta--gamma density, compare the first variation with
+finite differences of an exactly convolved two-piece density, and evaluate the
+optimal hinge. A separate script evaluates $\delta_p(R)$ in
+Theorem~\ref{thm:truncation} by quadrature of the exact piecewise-polynomial
+convolution of truncated exponentials, for $n\in\{2,3,4\}$,
+$p\in\{0.5,0.8,1,1.5,2,3,\infty\}$ and $R$ up to $128$, and compares it with the
+leading terms. All are high-precision floating-point checks, not interval
+certificates.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$p$ & $t_{p,2}$ & $t_{p,3}$ & $t_{p,5}$\\
+\midrule
+$0.5$ & $3.3625606634$ & $3.3895186239$ & $3.4272543661$\\
+$0.9$ & $1676.8795848$ & $647.9509728$ & $260.9401846$\\
+\bottomrule
+\end{tabular}
+\caption{Thresholds $t_{p,n}$ computed from the exact equation \eqref{eq:scaled},
+rounded as shown. They illustrate Theorem~\ref{thm:threshold}; they are not interval
+certificates.}
+\label{tab:thresholds}
+\end{table}
+
+Two analytic checks are useful. For $n=2$ and $p=2$,
+\begin{equation}\label{eq:sanity}
+ D_{2,2}(t)=2e^{-2t}(e^t-1-t)>0\qquad(t>0),
+\end{equation}
+so the hinge variation is negative, as Theorem~\ref{thm:main}(a) requires. For every
+finite $p\ne1$ and $n\ge2$, $L_{p,n,1}(V_t)=-\tfrac p2t^2+o(t^2)$ as $t\downarrow0$,
+from $d_p(0)=(p-1)/n$; this matches the negative side of the threshold and the
+Shannon formula.
+
+For the truncation theorem, the computed ratio of $\delta_p(R)$ to its leading term is
+within $10^{-3}$ of one already at $R=24$ for $p\in\{1.5,2,3\}$ when $n=2$, equals
+one to working precision at $p=\infty$, and approaches one slowly at $p=1$ (about
+$0.92$ at $R=128$ for $n=2$), consistent with the relative error $O(\log R/R)$. For
+$p=0.8$ and $n=2$, $\delta_p(R)$ is negative at $R=8$ and $R=16$ and positive from
+$R=32$ on.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\textwidth]{figures/entropy_phase_transition.pdf}
+\caption{Left: the threshold $t_{p,n}$ for $n=2,3,5$ on a logarithmic scale. Solid
+curves are numerical roots of the exact equation; dashed curves show the leading
+asymptotic \eqref{eq:asym}, which is accurate only close to $p=1$. Right: for $n=2$
+and $p=0.5$, the scaled hinge variation $e^{pt}D_{p,n}(t)$ changes sign once, at
+$t\approx3.3626$. Multiplying by $e^{pt}$ keeps the sign of $D_{p,n}$ and makes the
+far tail visible; positive values mean that the hinge raises the entropy gain.}
+\label{fig:thresholds}
+\end{figure}
+
+For two summands, $\psi(2)=1-\gamma$ and $t_{p,2}\sim e^{1-\gamma}2^{1/(1-p)}$. At
+$p=0.99$ the threshold is about $1.95\times10^{30}$ baseline means. It governs the
+sign of an infinitesimal kink, not an observable entropy gap, and a numerical search
+restricted to moderate kink locations would miss the instability however precise its
+arithmetic.
+
+\paragraph{Open problems.}
+The main open question at $p\ge1$ remains global: the comparison proved here controls
+the first variation at the exponential and along far truncations, but not the gain at
+arbitrary intermediate log-concave densities. Natural next steps are a uniform local
+theorem over potentials with bounded weighted curvature, the corresponding first
+variation at the uniform law on a cube for $p<1$ (the other half of the transition
+suspected by Fu and Li), and the global min-entropy comparison for $n\ge3$ summands,
+of which \eqref{eq:infty} is the local form.
+
+\paragraph{AI-use statement and reproducibility.}
+This manuscript was developed with AI assistance for Evidence Press and checked by
+independent AI-assisted reviews and proof audits; it has not been refereed. The
+release contains the LaTeX source, the figure and its data, and the Python scripts
+that perform the numerical checks described above.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem[Fu and Li(2025)]{FuLi}
+Fu, Z., \& Li, J. (2025). \emph{A reverse entropy power inequality for i.i.d.
+log-concave random variables}. arXiv:2510.09206v4 (revised 9 November 2026).
+\url{https://arxiv.org/abs/2510.09206v4}
+
+\bibitem[Han et~al.(2026)]{HanEtAl}
+Han, B.-X., Zhan, G., Zhou, C., \& Zhu, Z.-N. (2026). \emph{Sharp Rogers--Shephard
+inequalities for R\'enyi entropy}. arXiv:2610.15716v1.
+\url{https://arxiv.org/abs/2610.15716}
+
+\bibitem[Kang(2026)]{Kang}
+Kang, M. (2026). \emph{Failure of the exponential R\'enyi-increment threshold below
+one} (PDF title: \emph{Truncated exponentials defeat every subunit R\'enyi threshold}).
+MathDB 2611.00031v1, submitted 4 November 2026.
+\url{https://mathdb.com/abs/2611.00031v1}
+
+\bibitem[Madiman et~al.(2017)]{MMX}
+Madiman, M., Melbourne, J., \& Xu, P. (2017). Forward and reverse entropy power
+inequalities in convex geometry. In E. Carlen, M. Madiman \& E. Werner (Eds.),
+\emph{Convexity and Concentration}, IMA Volumes in Mathematics and its Applications,
+vol.~161, pp.~427--485. Springer. \url{https://doi.org/10.1007/978-1-4939-7005-6_14}
+(arXiv:1604.04225).
+
+\bibitem[Marsiglietti and Melbourne(2022)]{MarsigliettiMelbourne}
+Marsiglietti, A., \& Melbourne, J. (2022). \emph{Concentration inequalities for
+log-concave sequences}. arXiv:2205.08293v4 (revised 17 February 2026).
+\url{https://arxiv.org/abs/2205.08293}
+
+\bibitem[Melbourne and Tkocz(2021)]{MelbourneTkocz}
+Melbourne, J., \& Tkocz, T. (2021). Reversal of R\'enyi entropy inequalities under
+log-concavity. \emph{IEEE Transactions on Information Theory, 67}(1), 45--51.
+\url{https://doi.org/10.1109/TIT.2020.3024025}
+
+\bibitem[Pr\'ekopa(1973)]{Prekopa}
+Pr\'ekopa, A. (1973). On logarithmic concave measures and functions.
+\emph{Acta Scientiarum Mathematicarum (Szeged), 34}, 335--343.
+\url{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}
+
+\bibitem[Yu(2009)]{Yu2009}
+Yu, Y. (2009). Stochastic ordering of exponential family distributions and their
+mixtures. \emph{Journal of Applied Probability, 46}(1), 244--254.
+\url{https://doi.org/10.1239/jap/1238592127}
+
+\bibitem[Yu(2010)]{Yu2010}
+Yu, Y. (2010). Relative log-concavity and a pair of triangle inequalities.
+\emph{Bernoulli, 16}(2), 459--470. \url{https://doi.org/10.3150/09-BEJ216}
+\end{thebibliography}
+\end{document}

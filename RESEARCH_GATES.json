@@ -1,0 +1,255 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the source reading of the internal AI-assisted review (25 November 2026), a retrospective intake search by the publisher (1 December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1, 2 and 11). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For 1 <= p <= infinity, every d >= 1 and n >= 2, the first variation of the entropy gain at the exponential is <= 0 along every admissible convex potential, with equality iff the potential is affine",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.1(a); Sections 3-5",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Fu-Li arXiv:2510.09206v4, Han-Zhan-Zhou-Zhu arXiv:2610.15716v1, Kang MathDB 2611.00031v1 (record and PDF), Melbourne-Tkocz (arXiv:2005.10930 and Crossref record), Madiman-Melbourne-Xu arXiv:1604.04225, Marsiglietti-Melbourne arXiv:2205.08293v4, Prékopa 1973, Yu 2009 and 2010 (Crossref records); arXiv:2607.17576",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any work treats the first variation of the sum entropy gain at the exponential or tail truncation for p >= 1"
+    },
+    {
+     "date": "2026-12-01",
+     "corpus": "Semantic Scholar works citing arXiv:2510.09206; arXiv API (newest first); the Evidence Press corpus",
+     "query": "works citing arXiv:2510.09206 (Fu-Li); all:\"reverse entropy power\""
+    }
+   ],
+   "closestPriorWork": "Fu-Li Proposition 3.1 (global, p = 2, n = 2) and Theorem 3.4 (min-entropy, n = 2, d = 1)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the p = 2, n = 2 case is a strict infinitesimal refinement of a known global result; stated in Remark 2.2"
+  },
+  {
+   "claim": "For 0 < p < 1 a unique hinge threshold t_{p,n}, independent of d and j, with its exact equation and asymptotics as p -> 1",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.1(b), Theorem 2.2; Sections 6-7",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Fu-Li arXiv:2510.09206v4, Han-Zhan-Zhou-Zhu arXiv:2610.15716v1, Kang MathDB 2611.00031v1 (record and PDF), Melbourne-Tkocz (arXiv:2005.10930 and Crossref record), Madiman-Melbourne-Xu arXiv:1604.04225, Marsiglietti-Melbourne arXiv:2205.08293v4, Prékopa 1973, Yu 2009 and 2010 (Crossref records); arXiv:2607.17576",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any work treats the first variation of the sum entropy gain at the exponential or tail truncation for p >= 1"
+    },
+    {
+     "date": "2026-12-01",
+     "corpus": "Semantic Scholar works citing arXiv:2510.09206; arXiv API (newest first); the Evidence Press corpus",
+     "query": "works citing arXiv:2510.09206 (Fu-Li); all:\"reverse entropy power\""
+    }
+   ],
+   "closestPriorWork": "Kang (failure below one by truncation, n = 2, d = 1)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no threshold or first-variation analysis found"
+  },
+  {
+   "claim": "Explicit improving density with a certified gap for every n; smooth strongly log-concave improving densities in every dimension",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.3; Section 9",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Fu-Li arXiv:2510.09206v4, Han-Zhan-Zhou-Zhu arXiv:2610.15716v1, Kang MathDB 2611.00031v1 (record and PDF), Melbourne-Tkocz (arXiv:2005.10930 and Crossref record), Madiman-Melbourne-Xu arXiv:1604.04225, Marsiglietti-Melbourne arXiv:2205.08293v4, Prékopa 1973, Yu 2009 and 2010 (Crossref records); arXiv:2607.17576",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any work treats the first variation of the sum entropy gain at the exponential or tail truncation for p >= 1"
+    },
+    {
+     "date": "2026-12-01",
+     "corpus": "Semantic Scholar works citing arXiv:2510.09206; arXiv API (newest first); the Evidence Press corpus",
+     "query": "works citing arXiv:2510.09206 (Fu-Li); all:\"reverse entropy power\""
+    }
+   ],
+   "closestPriorWork": "Kang (truncated exponentials, n = 2, d = 1, total-variation closeness)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "failure below one and TV closeness for n = 2 are Kang's; the fixed-support witness for every n is new within the searches"
+  },
+  {
+   "claim": "Tail truncation leading terms for every n, d and 0 < p <= infinity; truncation lowers the gain for p >= 1",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.4; Section 10",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Fu-Li arXiv:2510.09206v4, Han-Zhan-Zhou-Zhu arXiv:2610.15716v1, Kang MathDB 2611.00031v1 (record and PDF), Melbourne-Tkocz (arXiv:2005.10930 and Crossref record), Madiman-Melbourne-Xu arXiv:1604.04225, Marsiglietti-Melbourne arXiv:2205.08293v4, Prékopa 1973, Yu 2009 and 2010 (Crossref records); arXiv:2607.17576",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any work treats the first variation of the sum entropy gain at the exponential or tail truncation for p >= 1"
+    },
+    {
+     "date": "2026-12-01",
+     "corpus": "Semantic Scholar works citing arXiv:2510.09206; arXiv API (newest first); the Evidence Press corpus",
+     "query": "works citing arXiv:2510.09206 (Fu-Li); all:\"reverse entropy power\""
+    }
+   ],
+   "closestPriorWork": "Kang (p < 1, n = 2, d = 1)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "recovers Kang; extension and p >= 1 sign new within the searches"
+  },
+  {
+   "claim": "Optimal convex direction under a unit curvature budget is a single hinge, with asymptotics",
+   "unit": "statement",
+   "paperLocation": "Theorem 8.1; Section 8",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Fu-Li arXiv:2510.09206v4, Han-Zhan-Zhou-Zhu arXiv:2610.15716v1, Kang MathDB 2611.00031v1 (record and PDF), Melbourne-Tkocz (arXiv:2005.10930 and Crossref record), Madiman-Melbourne-Xu arXiv:1604.04225, Marsiglietti-Melbourne arXiv:2205.08293v4, Prékopa 1973, Yu 2009 and 2010 (Crossref records); arXiv:2607.17576",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any work treats the first variation of the sum entropy gain at the exponential or tail truncation for p >= 1"
+    },
+    {
+     "date": "2026-12-01",
+     "corpus": "Semantic Scholar works citing arXiv:2510.09206; arXiv API (newest first); the Evidence Press corpus",
+     "query": "works citing arXiv:2510.09206 (Fu-Li); all:\"reverse entropy power\""
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no prior treatment found"
+  },
+  {
+   "claim": "Method: first variation reduced to a comparison of a mixture of exponentials with a beta-gamma law of equal mass and mean; convex order of log-concave laws against log-affine ones (with strictness); variation-diminishing sign count",
+   "unit": "method",
+   "paperLocation": "Sections 3, 4 and 6",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Fu-Li arXiv:2510.09206v4, Han-Zhan-Zhou-Zhu arXiv:2610.15716v1, Kang MathDB 2611.00031v1 (record and PDF), Melbourne-Tkocz (arXiv:2005.10930 and Crossref record), Madiman-Melbourne-Xu arXiv:1604.04225, Marsiglietti-Melbourne arXiv:2205.08293v4, Prékopa 1973, Yu 2009 and 2010 (Crossref records); arXiv:2607.17576",
+     "query": "exact statement and scope of each cited result; which facts are credited to whom; whether any work treats the first variation of the sum entropy gain at the exponential or tail truncation for p >= 1"
+    },
+    {
+     "date": "2026-12-01",
+     "corpus": "Semantic Scholar works citing arXiv:2510.09206; arXiv API (newest first); the Evidence Press corpus",
+     "query": "works citing arXiv:2510.09206 (Fu-Li); all:\"reverse entropy power\""
+    }
+   ],
+   "closestPriorWork": "Marsiglietti-Melbourne Theorem 2.3 and Yu (2009, 2010) for the non-strict convex-order principle; classical variation diminishing",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the ingredients are classical; their use for this question is new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Fu, Z. and Li, J., A reverse entropy power inequality for i.i.d. log-concave random variables, arXiv:2510.09206v4",
+   "usedFor": "the conjecture, p_0 paragraph, Proposition 3.1, Theorem 3.4, Remark 1.3",
+   "readWhat": "whole paper, pp. 2-6 in detail",
+   "evidenceLocator": "https://arxiv.org/abs/2510.09206v4",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Han, B.-X., Zhan, G., Zhou, C. and Zhu, Z.-N., Sharp Rogers-Shephard inequalities for Rényi entropy, arXiv:2610.15716v1",
+   "usedFor": "difference analogue; p = 1 critical; sum question open (Section VIII-B)",
+   "readWhat": "abstract, main theorem, Section VIII-B",
+   "evidenceLocator": "https://arxiv.org/abs/2610.15716",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Kang, M., Failure of the exponential Rényi-increment threshold below one, MathDB 2611.00031v1",
+   "usedFor": "first proof of failure below one (n = 2, d = 1)",
+   "readWhat": "record page and the whole 4-page PDF (read in a browser)",
+   "evidenceLocator": "https://mathdb.com/abs/2611.00031v1",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Melbourne, J. and Tkocz, T., Reversal of Rényi entropy inequalities under log-concavity, IEEE Trans. Inf. Theory 67 (2021) 45-51",
+   "usedFor": "context (difference increment p >= 2)",
+   "readWhat": "arXiv:2005.10930 Theorem 6.1 and the Crossref record",
+   "evidenceLocator": "https://doi.org/10.1109/TIT.2020.3024025",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Marsiglietti, A. and Melbourne, J., Concentration inequalities for log-concave sequences, arXiv:2205.08293v4",
+   "usedFor": "convex-order principle (Theorem 2.3)",
+   "readWhat": "Theorem 2.3 and its setting, p. 6",
+   "evidenceLocator": "https://arxiv.org/abs/2205.08293",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Prékopa, A., On logarithmic concave measures and functions, Acta Sci. Math. (Szeged) 34 (1973) 335-343",
+   "usedFor": "log-concavity of r_p (Theorem 6)",
+   "readWhat": "whole paper (university repository PDF)",
+   "evidenceLocator": "https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Madiman, M., Melbourne, J. and Xu, P., Forward and reverse entropy power inequalities in convex geometry (2017)",
+   "usedFor": "background",
+   "readWhat": "arXiv:1604.04225",
+   "evidenceLocator": "https://doi.org/10.1007/978-1-4939-7005-6_14",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Local statements only; the global conjecture at p >= 1 is open",
+   "closingQuestion": "Is there a uniform local theorem over potentials with bounded weighted curvature, or a global proof?",
+   "triedOrSearched": "open problem in Section 11",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem stated in Section 11",
+   "whyNotClosedNow": "new research"
+  },
+  {
+   "limitation": "No neighbourhood of the exponential is claimed; the admissible step size may depend on the direction",
+   "closingQuestion": "Can the step size be made uniform?",
+   "triedOrSearched": "same as the uniform local theorem",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Remark 2.2",
+   "whyNotClosedNow": "new research"
+  },
+  {
+   "limitation": "First variation at the uniform law on a cube for p < 1 (the other half of the suspected transition)",
+   "closingQuestion": "Does the analogous computation at the cube-uniform law work?",
+   "triedOrSearched": "not attempted in the revision round",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem in Section 11",
+   "whyNotClosedNow": "new research"
+  },
+  {
+   "limitation": "Global min-entropy comparison for n >= 3",
+   "closingQuestion": "Does formula (5.5) extend globally?",
+   "triedOrSearched": "local form given",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem in Section 11 (Fu-Li Remark 1.3)",
+   "whyNotClosedNow": "new research"
+  },
+  {
+   "limitation": "Tiny certified gap in the explicit construction",
+   "closingQuestion": "Is a usable explicit gap cheap?",
+   "triedOrSearched": "optimal hinge identified (Theorem 8.1); a finite-step computation gives a larger improvement numerically",
+   "estimatedCost": "1 h",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Numerical checks are floating point, not interval certificates",
+   "closingQuestion": "Do any proofs depend on them?",
+   "triedOrSearched": "checked: Section 11 states that no proof relies on computation",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "support-changing directions at p >= 1 (tail truncation)",
+   "next term in the threshold asymptotics",
+   "larger explicit improvement than the certified gap",
+   "uniform local theorem"
+  ],
+  "actions": [
+   "done: Theorem 2.4 and Corollary 2.5",
+   "done: additive refinement and accuracy note",
+   "done: optimal hinge cited next to Theorem 2.3",
+   "not done: open problem in Section 11"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; numerical checks under python -O; output comparison (environment fields excluded); negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install the pinned package
+        run: python3 -m pip install mpmath==1.3.0
+      - name: Run the six checks in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D"; cp -R code "$D/"; cd "$D/code"
+          python3 -I -c 'import sys, mpmath; print(sys.version, "mpmath", mpmath.__version__)'
+          set -e
+          for s in verify_threshold verify_optimal_hinge check_finite_variation independent_numerical_check claims_check; do
+            python3 -I -B -O "$s.py" > "$s.out"
+          done
+          python3 -I -B -O verify_truncation.py > truncation_run.log
+          grep -x ALL_CHECKS_PASSED claims_check.out
+          grep -x ALL_CHECKS_PASSED truncation_run.log
+          # Comparison policy (ENVIRONMENT.txt): interpreter, platform and package-version fields and the wall-clock
+          # field elapsed_seconds are never compared (the shipped outputs were produced on macOS; this runner is Linux
+          # with its own Python 3.12.x). All other values must match; numeric strings may differ by 1e-25 relative.
+          C="python3 -I -B -O $GITHUB_WORKSPACE/ci/compare_results.py"; S="$GITHUB_WORKSPACE/code"
+          for f in threshold_checks optimal_hinge_checks finite_variation_checks independent_numerical_audit truncation_checks claims_check; do
+            $C $f.json $S/$f.json json
+          done
+          $C truncation_run.log $S/truncation_run.log jsonl
+      - name: Negative control (claims_check expected threshold moved from 1676.8795848 to 1676.8796848 must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N"; cp code/claims_check.py "$N/"; cd "$N"
+          sed -i "s/mp.mpf('1676.8795848')/mp.mpf('1676.8796848')/" claims_check.py
+          if cmp -s claims_check.py "$GITHUB_WORKSPACE/code/claims_check.py"; then echo "corruption not applied"; exit 1; fi
+          if python3 -I -B -O claims_check.py > out.txt 2>&1; then echo "corrupted threshold not detected"; exit 1; fi
+          grep -x CHECK_FAILED out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
